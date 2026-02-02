@@ -1,0 +1,26 @@
+--- source/c_formatter_42/formatters/clang_format.py	2026-02-01 22:30:28.446364658 +0100
++++ source/c_formatter_42/formatters/clang_format.patch	2026-02-02 21:53:35.157476986 +0100
+@@ -45,19 +45,10 @@
+             CONFIG_FILENAME.write_text(previous_config)
+ 
+ 
+-if sys.platform == "linux":
+-    CLANG_FORMAT_EXEC = DATA_DIR / "clang-format-linux"
+-elif sys.platform == "darwin":
+-    if platform.machine() == "arm64":
+-        # macOS M1 or Apple Silicon
+-        CLANG_FORMAT_EXEC = DATA_DIR / "clang-format-darwin-arm64"
+-    elif platform.machine() == "x86_64":
+-        # macOS Intel
+-        CLANG_FORMAT_EXEC = DATA_DIR / "clang-format-darwin"
+-elif sys.platform == "win32":
+-    CLANG_FORMAT_EXEC = DATA_DIR / "clang-format-win32.exe"
+-else:
+-    raise NotImplementedError("Your platform is not supported")
++import shutil
++CLANG_FORMAT_EXEC = shutil.which("clang-format")
++if CLANG_FORMAT_EXEC is None:
++    raise RuntimeError("clang-format not found in PATH")
+ 
+ 
+ def clang_format(content: str) -> str:

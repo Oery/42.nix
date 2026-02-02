@@ -1,0 +1,55 @@
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+
+  outputs = { self, nixpkgs, flake-utils }:
+    flake-utils.lib.eachDefaultSystem (system:
+      let
+        pkgs = import nixpkgs { inherit system; };
+
+        norminette = pkgs.callPackage ./pkgs/norminette.nix {};
+        c_formatter_42 = pkgs.callPackage ./pkgs/c_formatter_42.nix {};
+      in {
+        packages = {
+          norminette = norminette;
+          c_formatter_42 = c_formatter_42;
+        };
+
+        apps = {
+          norminette = {
+            type = "app";
+            program = "${norminette}/bin/norminette";
+          };
+          c_formatter_42 = {
+            type = "app";
+            program = "${c_formatter_42}/bin/c_formatter_42";
+          };
+        };
+
+        devShells.default = pkgs.mkShell {
+          name = "42";
+
+          packages = [
+            pkgs.inotify-tools
+            pkgs.bear
+            pkgs.git
+            pkgs.gcc
+
+            pkgs.gnumake
+            pkgs.valgrind-light
+            pkgs.libbsd
+            pkgs.man-pages
+            pkgs.man-pages-posix
+
+            norminette
+            c_formatter_42
+          ];
+
+          # Nix have more warnings than 42, this will disable them
+          NIX_CFLAGS_COMPILE = "-U_FORTIFY_SOURCE";
+        };
+      }
+    );
+}
