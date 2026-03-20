@@ -43,6 +43,9 @@
             pkgs.man-pages
             pkgs.man-pages-posix
 
+            # Required by Minishell
+            pkgs.readline
+
             norminette
             c_formatter_42
           ];
