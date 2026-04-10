@@ -66,19 +66,19 @@
 
           nativeBuildInputs = with pkgs; [
             # X11 core libraries
-            xorg.libX11
-            xorg.libXext
-            xorg.libXpm
-            xorg.libXrandr
-            xorg.libXrender
-            xorg.libXinerama
-            xorg.libXcursor
-            xorg.libXi
-            xorg.libXfixes
+            libx11
+            libxext
+            libxpm
+            libxrandr
+            libxrender
+            libxinerama
+            libxcursor
+            libxi
+            libxfixes
 
             # Additional X11 utilities
-            xorg.xorgproto
-            xorg.libxcb
+            xorgproto
+            libxcb
 
             # Graphics libraries
             mesa
