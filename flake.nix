@@ -48,6 +48,10 @@
 
             norminette
             c_formatter_42
+
+            # Fix a weird escaping issue when running bash
+            # see https://github.com/NixOS/nixpkgs/issues/59209
+            pkgs.bashInteractive
           ];
 
           # Nix have more warnings than 42, this will disable them
