@@ -48,8 +48,12 @@
             pkgs.gnumake
             pkgs.valgrind-light
             pkgs.libbsd
+            pkgs.man-db
             pkgs.man-pages
             pkgs.man-pages-posix
+
+            # Testing
+            pkgs.criterion
 
             # Required by Minishell
             pkgs.readline
