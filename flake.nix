@@ -58,6 +58,9 @@
             # Required by Minishell
             pkgs.readline
 
+            # MiniLibX (https://github.com/42Paris/minilibx-linux)
+            pkgs.minilibx
+
             norminette
             c_formatter_42
 
